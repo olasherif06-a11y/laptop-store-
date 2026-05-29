@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم - Modern Technology</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; display: flex; flex-direction: column; gap: 30px; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 100%; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold;}
+        .btn-success { background-color: #28a745; }
+        .btn:hover { opacity: 0.9; }
+        h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>إضافة منتج جديد</h2>
+    <form action="/admin" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>اسم المنتج:</label>
+            <input type="text" name="product_name" required>
+        </div>
+        <div class="form-group">
+            <label>السعر (جنية):</label>
+            <input type="number" name="price" required>
+        </div>
+        <div class="form-group">
+            <label>مواصفات المنتج التفصيلية:</label>
+            <textarea name="specs" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <label>الهدية المتاحة:</label>
+            <input type="text" name="gift" placeholder="شنطة هدية + ماوس">
+        </div>
+        <div class="form-group">
+            <label>القسم:</label>
+            <select name="category">
+                <option value="laptops">لابات (Laptops)</option>
+                <option value="mobiles">موبايلات (Mobiles)</option>
+                <option value="chargers">شواحن (Chargers)</option>
+                <option value="accessories">إكسسوارات (Accessories)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>صور المنتج (حتى 20 صورة):</label>
+            <input type="file" name="images" multiple accept="image/*" required>
+        </div>
+        <button type="submit" class="btn">حفظ المنتج في السيستم</button>
+    </form>
+</div>
+
+<div class="form-container">
+    <h2>إعدادات المتجر وطرق الدفع</h2>
+    <form action="/admin" method="POST">
+        <input type="hidden" name="update_settings" value="1">
+        
+        <div class="form-group">
+            <label>رقم واتساب استقبال الطلبات (بالكود الدولي وبدون + أو أصفار مثل 201012345678):</label>
+            <input type="text" name="whatsapp" value="{{ settings.whatsapp }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>رقم فودافون كاش لعرضه للزبون:</label>
+            <input type="text" name="vodafone_cash" value="{{ settings.vodafone_cash }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label>حساب انستا باي (InstaPay Address):</label>
+            <input type="text" name="instapay_id" value="{{ settings.instapay_id }}" required>
+        </div>
+        
+        <button type="submit" class="btn btn-success">تحديث الإعدادات فوراً</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Technology | المتجر الإلكتروني</title>
+    <style>
+        :root {
+            --dark-blue: #0f172a;
+            --light-blue: #0ea5e9;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0ea5e9 100%);
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        header {
+            background: var(--dark-blue);
+            background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px auto 10px auto;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: white;
+            color: var(--dark-blue);
+            border: 2px solid #e2e8f0;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--light-blue);
+            color: var(--light-blue);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(14, 165, 233, 0.15);
+        }
+
+        .image-container {
+            position: relative;
+            background: #f1f5f9;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .main-img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 12px;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-gallery {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+            padding-bottom: 5px;
+        }
+
+        .image-gallery::-webkit-scrollbar {
+            height: 4px;
+        }
+        .image-gallery::-webkit-scrollbar-thumb {
+            background: var(--light-blue);
+            border-radius: 10px;
+        }
+
+        .image-gallery img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .image-gallery img:hover, .image-gallery img.active {
+            border-color: var(--light-blue);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: var(--dark-blue);
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--light-blue);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .product-specs {
+            font-size: 0.95rem;
+            color: #475569;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border-right: 4px solid var(--light-blue);
+            white-space: pre-line;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .product-gift {
+            font-size: 0.9rem;
+            color: #047857;
+            background: #d1fae5;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            margin-top: auto;
+            transition: opacity 0.2s;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        .order-btn:hover {
+            opacity: 0.9;
+        }
+
+        .no-products {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 50px;
+            background: white;
+            border-radius: 12px;
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(15, 23, 42, 0.6); 
+            backdrop-filter: blur(5px);
+            justify-content: center; align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white; 
+            padding: 30px; 
+            border-radius: 16px; 
+            width: 90%; max-width: 450px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .close-btn {
+            position: absolute; left: 20px; top: 20px; 
+            font-size: 24px; cursor: pointer; color: #94a3b8;
+        }
+        .close-btn:hover { color: var(--dark-blue); }
+        .modal h3 { margin-top: 0; color: var(--dark-blue); font-size: 1.5rem; }
+        .modal-form-group { margin-bottom: 15px; }
+        .modal-form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+        .modal-form-group input { width: 100%; padding: 10px; border: 2px solid #e2e8f0; border-radius: 8px; box-sizing: border-box; }
+        .modal-form-group input:focus { border-color: var(--light-blue); outline: none; }
+
+        .payment-methods { display: flex; gap: 10px; margin-top: 10px; }
+        .pay-option {
+            flex: 1; border: 2px solid #e2e8f0; padding: 12px; 
+            border-radius: 8px; text-align: center; cursor: pointer; font-weight: 600;
+        }
+        .pay-option.selected { border-color: var(--light-blue); background-color: #f0f9ff; color: var(--light-blue); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Modern Technology</h1>
+        <p>بوابتك لأقوى الأجهزة واللابات بأفضل الأسعار والعروض</p>
+    </header>
+
+    <div class="category-tabs">
+        <button class="tab-btn active" onclick="filterCategory('all', this)">الكل</button>
+        <button class="tab-btn" onclick="filterCategory('laptops', this)">لابات (Laptops)</button>
+        <button class="tab-btn" onclick="filterCategory('mobiles', this)">موبايلات (Mobiles)</button>
+        <button class="tab-btn" onclick="filterCategory('chargers', this)">شواحن (Chargers)</button>
+        <button class="tab-btn" onclick="filterCategory('accessories', this)">إكسسوارات (Accessories)</button>
+    </div>
+    
+    <div class="container">
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card" data-category="{{ product.category }}">
+                <div class="image-container">
+                    {% if product.images_list %}
+                        <img class="main-img" id="main-{{ product.id }}" src="{{ url_for('static', filename='uploads/' + product.images_list[0]) }}" alt="صورة المنتج">
+                        
+                        <div class="image-gallery">
+                            {% for img in product.images_list %}
+                                <img src="{{ url_for('static', filename='uploads/' + img) }}" 
+                                     class="{% if loop.first %}active{% endif %}"
+                                     onclick="changeImage(this, 'main-{{ product.id }}')">
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <div class="product-title">{{ product.name }}</div>
+                    <div class="product-price">{{ "{:,.0f}".format(product.price) }} ج.م</div>
+                    
+                    <div class="product-specs">{{ product.specs }}</div>
+
+                    {% if product.gift %}
+                        <div class="product-gift">🎁 هدية مجانية: {{ product.gift }}</div>
+                    {% endif %}
+
+                    <button class="order-btn" onclick="openOrderModal('{{ product.name }}', '{{ product.price }}')">اطلب الآن</button>
+                </div>
+            </div>
+            {% else %}
+                <div class="no-products">
+                    <p>المتجر فارغ حالياً، انتظروا عروضنا القوية قريباً! 🚀</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeOrderModal()">&times;</span>
+            <h3 id="modalProductTitle">طلب منتج</h3>
+            <p id="modalProductPrice" style="color: var(--light-blue); font-weight: bold; margin-bottom: 20px;"></p>
+            
+            <div class="modal-form-group">
+                <label>اسمك الثنائي:</label>
+                <input type="text" id="clientName" placeholder="محمد أحمد">
+            </div>
+            <div class="modal-form-group">
+                <label>رقم الموبايل (واتساب):</label>
+                <input type="tel" id="clientPhone" placeholder="01xxxxxxxxx">
+            </div>
+            <div class="modal-form-group">
+                <label>عنوان التوصيل بالتفصيل:</label>
+                <input type="text" id="clientAddress" placeholder="المحافظة - المدينة - الشارع">
+            </div>
+            
+            <div class="modal-form-group">
+                <label>طريقة الدفع المفضلة:</label>
+                <div class="payment-methods">
+                    <div class="pay-option" id="payVodafone" onclick="selectPayment('فودافون كاش')">فودافون كاش</div>
+                    <div class="pay-option" id="payInstapay" onclick="selectPayment('انستا باي')">انستا باي</div>
+                </div>
+            </div>
+
+            <button class="order-btn" style="width: 100%; margin-top: 20px;" onclick="sendOrder()">تأكيد الطلب عبر الواتساب</button>
+        </div>
+    </div>
+
+    <script>
+        const adminWhatsApp = "{{ settings.whatsapp }}"; 
+        let currentProduct = '';
+        let currentPrice = '';
+        let selectedPayMethod = '';
+
+        function changeImage(element, mainImgId) {
+            const mainImg = document.getElementById(mainImgId);
+            mainImg.style.opacity = '0.3';
+            
+            setTimeout(() => {
+                mainImg.src = element.src;
+                mainImg.style.opacity = '1';
+            }, 150);
+
+            const siblings = element.parentElement.getElementsByTagName('img');
+            for(let img of siblings) {
+                img.classList.remove('active');
+            }
+            element.classList.add('active');
+        }
+
+        function filterCategory(categoryName, element) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (categoryName === 'all' || cardCategory === categoryName) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function openOrderModal(name, price) {
+            currentProduct = name;
+            currentPrice = price;
+            document.getElementById('modalProductTitle').innerText = `طلب: ${name}`;
+            document.getElementById('modalProductPrice').innerText = `السعر: ${parseInt(price).toLocaleString()} ج.م`;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientPhone').value = '';
+            document.getElementById('clientAddress').value = '';
+            selectedPayMethod = '';
+            document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('selected'));
+        }
+
+        function selectPayment(method) {
+            selectedPayMethod = method;
+            document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('selected'));
+            if(method === 'فودافون كاش') document.getElementById('payVodafone').classList.add('selected');
+            if(method === 'انستا باي') document.getElementById('payInstapay').classList.add('selected');
+        }
+
+        function sendOrder() {
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const address = document.getElementById('clientAddress').value;
+            
+            if(!name || !phone || !address || !selectedPayMethod) {
+                alert('من فضلك املأ جميع البيانات واختر طريقة الدفع!');
+                return;
+            }
+            
+            let paymentDetails = '';
+            if(selectedPayMethod === 'فودافون كاش') {
+                paymentDetails = `فودافون كاش (حول على رقم: {{ settings.vodafone_cash }})`;
+            } else {
+                paymentDetails = `انستا باي (حساب: {{ settings.instapay_id }})`;
+            }
+            
+            const message = `طلب شراء جديد من المتجر 🚀%0A%0A` +
+                            `📦 *المنتج:* ${currentProduct}%0A` +
+                            `💰 *السعر:* ${parseInt(currentPrice).toLocaleString()} ج.م%0A%0A` +
+                            `👤 *اسم العميل:* ${name}%0A` +
+                            `📞 *رقم التليفون:* ${phone}%0A` +
+                            `📍 *العنوان:* ${address}%0A` +
+                            `💳 *طريقة الدفع:* ${paymentDetails}`;
+            
+            window.open(`https://wa.me/${adminWhatsApp}?text=${message}`, '_blank');
+            closeOrderModal();
+        }
+    </script>
+</body>
+</html>
